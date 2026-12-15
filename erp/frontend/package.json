@@ -1,0 +1,82 @@
+{
+  "name": "adinath-agro-erp-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "main": "desktop/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "desktop:dev": "node desktop/scripts/desktop-dev.mjs",
+    "desktop:config": "node desktop/scripts/prepare-runtime-config.mjs",
+    "desktop:dir": "node desktop/scripts/build-windows.mjs --dir",
+    "desktop:installer": "node desktop/scripts/build-windows.mjs --installer",
+    "mobile:check": "node scripts/validate-mobile-api.mjs",
+    "mobile:build": "npm run mobile:check && vite build",
+    "mobile:sync": "npm run mobile:build && cap sync",
+    "android:open": "cap open android",
+    "ios:open": "cap open ios",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "axios": "^1.22.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "electron": "^45.7.0",
+    "electron-builder": "26.18.1",
+    "vite": "^6.3.5"
+  },
+  "build": {
+    "appId": "com.adinathagro.erp",
+    "productName": "Adinath Agro ERP",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/main.cjs",
+      "desktop/preload.cjs",
+      "desktop/setup.html",
+      "desktop/setup.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": ".desktop-build/runtime-config.json",
+        "to": "desktop-runtime/runtime-config.json"
+      }
+    ],
+    "artifactName": "AdinathAgroSetup.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Adinath Agro ERP",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

@@ -83,3 +83,7 @@ deployment. Keep the app behind HTTPS and restrict `ADINATH_CORS_ORIGINS` to
 the exact frontend origins. The current application implements products, customers, invoices,
 inventory, receivables, receipt records, and reports; it does not yet provide
 quotation, expense, vendor, credit-note, or debit-note modules.
+
+## Expanded ERP application
+
+The React/PostgreSQL ERP codebase is kept in [erp/](erp/). It is separate from the original FastAPI/SQLite application documented above; the original files remain in place. See [erp/README.md](erp/README.md) for its architecture and setup documentation.
